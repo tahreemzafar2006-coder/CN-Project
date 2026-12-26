@@ -1,0 +1,50 @@
+# ==========================================================================
+# Task-Oriented Visual Data Delivery in UAV Networks — Python dependencies
+# Tahreem Zafar (547588) · Aiman Asghar (560448) · EE-353 Computer Networks
+#
+# Install everything in VS Code:
+#   1. Open the UAV_cutpoint_project folder in VS Code (File > Open Folder).
+#   2. Open a terminal (Terminal > New Terminal).
+#   3. Create and activate a virtual environment (recommended):
+#        Windows:      python -m venv .venv
+#                      .venv\Scripts\activate
+#        macOS/Linux:  python3 -m venv .venv
+#                      source .venv/bin/activate
+#   4. Install the dependencies:
+#        pip install -r requirements.txt
+#   5. Run the demo:
+#        python src/sim.py      (reruns E1–E3 from the saved results, ~1 min)
+#        python src/plots.py    (rebuilds the figures in figures/)
+#
+# Python 3.9 to 3.13. Tested with Python 3.13, ultralytics 8.4, torch 2.15,
+# torchvision 0.29, opencv-python 4.11, numpy 1.26, matplotlib 3.11.
+# CPU only: no GPU or CUDA needed.
+# ==========================================================================
+
+# Object detection (YOLOv8) — also installs pyyaml, pandas, scipy, requests, tqdm
+ultralytics>=8.3
+
+# Deep-learning backend for YOLOv8 and the split-model forward pass
+torch>=2.2
+torchvision>=0.17
+
+# Image reading, resizing and JPEG encoding/decoding
+opencv-python>=4.8
+
+# Arrays and numeric work
+numpy>=1.24
+
+# Figures (plots.py, diagrams.py)
+matplotlib>=3.7
+
+# Image handling used by ultralytics and the plotting scripts
+pillow>=10.0
+
+# Built into Python, nothing to install: os, sys, json, lzma, pickle, glob,
+# itertools, math, subprocess, tempfile, time.
+#
+# Not a pip package — needed only for measure.py's HEVC options:
+#   FFmpeg built with libx265, available on the PATH.
+#   Windows: winget install Gyan.FFmpeg      macOS: brew install ffmpeg
+#   Linux:   sudo apt install ffmpeg
+# sim.py and plots.py do not need FFmpeg.
